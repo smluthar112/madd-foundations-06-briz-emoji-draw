@@ -1,0 +1,30 @@
+<body></body>
+<script src="https://cdn.jsdelivr.net/gh/netizenorg/netnet-standard-library/build/nn.min.js"></script> <!-- Import library --> 
+<script>
+/* global nn */
+
+/* What is in our box? "I always prefer the route with the least amount of code, especially for big projects that get complex very quickly." Tradeoff: less code often means less legibility / clarity. */
+/* What is our objective: recreate Yung Jake's emoji painting tool */ 
+  
+/* create new function */
+function draw () { /* a function basically tells the computer, "do this later not now" ... these curly braces are called code blocks, and I hate them */
+  if (nn.mouseDown) {
+    let x = nn.mouseX//= nn.random(1000) 
+    let y = nn.mouseY//= nn.random(1000)
+    nn.create('a-box')
+      .content('🟧🚡') /* ORANGE SQUARE! AERIAL TRAMWAY! */
+      .position(x, y) /* move the content 100 pixels to the RIGHT, 200 pixels DOWNWARD. "now we can put it anywhere on the page!"
+      /* "a pixel is the smallest graphical unit" */
+      .hueRotate(nn.random(360))
+      .css('user-select', 'none')
+      .scale(1) /* scale multiplier */
+      .addTo('body')
+  }
+} /* What if you want to undo or erase? */ 
+  
+// nn.times(50, draw) /* runs a function a certain # of times */
+
+nn.on('mousemove', draw) /* new concept! an EVENT. When I click, draw! */ 
+
+  
+</script>
